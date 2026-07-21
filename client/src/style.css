@@ -1,27 +1,183 @@
-function Profile() {
-  const user = JSON.parse(localStorage.getItem("user"));
-
-  return (
-    <main className="page">
-      <h1>User Profile</h1>
-
-      <div className="card">
-        <h2>{user?.name || "User Name"}</h2>
-        <p>Email: {user?.email || "user@nau.edu"}</p>
-        <p>User ID: {user?.user_id || "user123"}</p>
-      </div>
-
-      <div className="card">
-        <h2>My Playlists</h2>
-        <p>Your created playlists will show here.</p>
-      </div>
-
-      <div className="card">
-        <h2>Listening History</h2>
-        <p>Recently played songs will show here.</p>
-      </div>
-    </main>
-  );
+/* Main page setup */
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(135deg, #141414, #241633);
+  color: #f4f4f4;
 }
 
-export default Profile;
+/* Top navigation bar */
+.navbar {
+  background: #0d0d0d;
+  color: white;
+  padding: 18px 35px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 3px solid #8b5cf6;
+}
+
+.navbar h2 {
+  margin: 0;
+  letter-spacing: 1px;
+}
+
+.navbar a {
+  color: #f4f4f4;
+  margin-left: 18px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.navbar a:hover {
+  color: #c084fc;
+}
+
+/* Main page content */
+.page {
+  padding: 35px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.page h1 {
+  font-size: 36px;
+  margin-bottom: 8px;
+}
+
+.page p {
+  color: #d6d6d6;
+}
+
+/* Two-column layout for login/signup */
+.two-column {
+  display: flex;
+  gap: 25px;
+  margin-top: 25px;
+}
+
+/* Card style for forms and sections */
+.card {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 24px;
+  margin-bottom: 22px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  flex: 1;
+}
+
+.card h2,
+.card h3 {
+  margin-top: 0;
+  color: white;
+}
+
+/* Form labels and inputs */
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: bold;
+  color: #e9d5ff;
+}
+
+input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  margin-bottom: 16px;
+  border: none;
+  border-radius: 8px;
+  background: #f4f4f4;
+  color: #111;
+  font-size: 14px;
+}
+
+input:focus {
+  outline: 3px solid #a855f7;
+}
+
+/* Buttons */
+button {
+  background: #8b5cf6;
+  color: white;
+  border: none;
+  padding: 11px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #7c3aed;
+}
+
+/* Search bar */
+.search {
+  max-width: 550px;
+  margin-top: 20px;
+  margin-bottom: 25px;
+}
+
+/* Song and playlist sections */
+.song-list,
+.playlist-list {
+  margin-top: 20px;
+}
+
+/* Song cards */
+.song-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 16px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  border-left: 5px solid #8b5cf6;
+}
+
+.song-card:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.song-card img {
+  width: 75px;
+  height: 75px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: #ddd;
+}
+
+.song-card h3 {
+  margin: 0 0 5px;
+}
+
+.song-card p {
+  margin: 4px 0;
+}
+
+/* Playlist cards */
+.playlist-list .card {
+  border-left: 5px solid #22c55e;
+}
+
+/* Make layout work better on smaller screens */
+@media (max-width: 750px) {
+  .navbar {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .two-column {
+    flex-direction: column;
+  }
+
+  .page {
+    padding: 22px;
+  }
+
+  .page h1 {
+    font-size: 28px;
+  }
+}
