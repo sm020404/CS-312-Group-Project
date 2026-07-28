@@ -65,7 +65,7 @@ function LoginSignup() {
   return (
     <main className="page">
       <h1>Music Streaming App</h1>
-      <p>Listen. Discover. Enjoy.</p>
+      <p className="auth-tagline">Listen. Discover. Enjoy.</p>
 
       <div className="two-column">
         <form onSubmit={handleSignin} className="card">

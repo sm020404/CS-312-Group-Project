@@ -1,20 +1,68 @@
+/* ============================
+   Global stylesheet — palette, type, spacing variables
+   (Sofia Mendoza — Phase 1 Task 6 / Phase 2 CSS cleanup)
+   ============================ */
+:root {
+  /* Color palette */
+  --color-bg: #141414;
+  --color-bg-gradient: linear-gradient(135deg, #141414, #241633);
+  --color-surface: rgba(255, 255, 255, 0.08);
+  --color-surface-hover: rgba(255, 255, 255, 0.16);
+  --color-border: rgba(255, 255, 255, 0.15);
+  --color-nav-bg: #0d0d0d;
+
+  --color-text: #f4f4f4;
+  --color-text-muted: #d6d6d6;
+  --color-text-label: #e9d5ff;
+
+  --color-accent: #8b5cf6;
+  --color-accent-hover: #7c3aed;
+  --color-accent-light: #c084fc;
+  --color-accent-2: #22c55e;
+
+  --color-input-bg: #f4f4f4;
+  --color-input-text: #111111;
+
+  /* Typography */
+  --font-body: Arial, Helvetica, sans-serif;
+  --font-size-h1: 36px;
+  --font-size-h1-sm: 28px;
+  --font-size-h2: 22px;
+  --font-size-h3: 17px;
+  --font-size-body: 15px;
+  --font-size-small: 13px;
+
+  /* Spacing scale */
+  --space-xs: 6px;
+  --space-sm: 12px;
+  --space-md: 18px;
+  --space-lg: 24px;
+  --space-xl: 35px;
+
+  /* Shape */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --shadow-card: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
 /* Main page setup */
 body {
   margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  background: linear-gradient(135deg, #141414, #241633);
-  color: #f4f4f4;
+  font-family: var(--font-body);
+  background: var(--color-bg-gradient);
+  color: var(--color-text);
 }
 
 /* Top navigation bar */
 .navbar {
-  background: #0d0d0d;
-  color: white;
-  padding: 18px 35px;
+  background: var(--color-nav-bg);
+  color: var(--color-text);
+  padding: var(--space-md) var(--space-xl);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 3px solid #8b5cf6;
+  border-bottom: 3px solid var(--color-accent);
 }
 
 .navbar h2 {
@@ -23,150 +71,270 @@ body {
 }
 
 .navbar a {
-  color: #f4f4f4;
-  margin-left: 18px;
+  color: var(--color-text);
+  margin-left: var(--space-md);
   text-decoration: none;
   font-weight: bold;
 }
 
 .navbar a:hover {
-  color: #c084fc;
+  color: var(--color-accent-light);
 }
 
 /* Main page content */
 .page {
-  padding: 35px;
+  padding: var(--space-xl);
   max-width: 1100px;
   margin: auto;
 }
 
 .page h1 {
-  font-size: 36px;
-  margin-bottom: 8px;
+  font-size: var(--font-size-h1);
+  margin-bottom: var(--space-xs);
 }
 
 .page p {
-  color: #d6d6d6;
+  color: var(--color-text-muted);
 }
 
 /* Two-column layout for login/signup */
 .two-column {
   display: flex;
-  gap: 25px;
-  margin-top: 25px;
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
 }
 
 /* Card style for forms and sections */
 .card {
-  background: rgba(255, 255, 255, 0.08);
-  padding: 24px;
-  margin-bottom: 22px;
-  border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  background: var(--color-surface);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-lg);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
   flex: 1;
 }
 
 .card h2,
 .card h3 {
   margin-top: 0;
-  color: white;
+  color: var(--color-text);
 }
 
 /* Form labels and inputs */
 label {
   display: block;
-  margin-bottom: 6px;
+  margin-bottom: var(--space-xs);
   font-weight: bold;
-  color: #e9d5ff;
+  color: var(--color-text-label);
+  font-size: var(--font-size-small);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
 }
 
 input {
   width: 100%;
   box-sizing: border-box;
-  padding: 12px;
-  margin-bottom: 16px;
-  border: none;
-  border-radius: 8px;
-  background: #f4f4f4;
-  color: #111;
-  font-size: 14px;
+  padding: var(--space-sm);
+  margin-bottom: var(--space-md);
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  background: var(--color-input-bg);
+  color: var(--color-input-text);
+  font-size: var(--font-size-body);
+  transition: border-color 0.2s;
 }
 
 input:focus {
-  outline: 3px solid #a855f7;
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+input::placeholder {
+  color: #8a8a8a;
 }
 
 /* Buttons */
 button {
-  background: #8b5cf6;
-  color: white;
+  background: var(--color-accent);
+  color: var(--color-text);
   border: none;
-  padding: 11px 16px;
-  border-radius: 8px;
+  padding: 11px 18px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
   font-weight: bold;
+  font-size: var(--font-size-body);
+  transition: background 0.2s;
 }
 
 button:hover {
-  background: #7c3aed;
+  background: var(--color-accent-hover);
+}
+
+button:disabled {
+  background: #4b4b4b;
+  cursor: not-allowed;
+}
+
+/* Login / Signup specific */
+.auth-tagline {
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-lg);
 }
 
 /* Search bar */
 .search {
   max-width: 550px;
-  margin-top: 20px;
-  margin-bottom: 25px;
+  margin-top: var(--space-md);
+  margin-bottom: var(--space-lg);
 }
 
 /* Song and playlist sections */
 .song-list,
 .playlist-list {
-  margin-top: 20px;
+  margin-top: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.empty-state {
+  color: var(--color-text-muted);
+  font-style: italic;
+  padding: var(--space-md) 0;
 }
 
 /* Song cards */
 .song-card {
   display: flex;
   align-items: center;
-  gap: 18px;
-  background: rgba(255, 255, 255, 0.1);
-  padding: 16px;
-  margin-bottom: 14px;
-  border-radius: 12px;
-  border-left: 5px solid #8b5cf6;
+  gap: var(--space-md);
+  background: var(--color-surface);
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  border-left: 5px solid var(--color-accent);
+  transition: background 0.2s;
 }
 
 .song-card:hover {
-  background: rgba(255, 255, 255, 0.16);
+  background: var(--color-surface-hover);
 }
 
 .song-card img {
   width: 75px;
   height: 75px;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   object-fit: cover;
   background: #ddd;
+  flex-shrink: 0;
 }
 
 .song-card h3 {
   margin: 0 0 5px;
+  font-size: var(--font-size-h3);
 }
 
 .song-card p {
   margin: 4px 0;
+  font-size: var(--font-size-small);
+  color: var(--color-text-muted);
 }
 
 /* Playlist cards */
 .playlist-list .card {
-  border-left: 5px solid #22c55e;
+  border-left: 5px solid var(--color-accent-2);
+  margin-bottom: 0;
+}
+
+/* ============================
+   Profile page
+   ============================ */
+.profile-grid {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.profile-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: bold;
+  color: var(--color-text);
+  margin-bottom: var(--space-md);
+}
+
+.profile-field {
+  margin-bottom: var(--space-sm);
+}
+
+.profile-field-label {
+  font-size: var(--font-size-small);
+  color: var(--color-text-label);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin-bottom: 2px;
+}
+
+.profile-field-value {
+  color: var(--color-text);
+}
+
+.profile-section-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.profile-list-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.profile-list-row:last-child {
+  border-bottom: none;
+}
+
+.profile-list-title {
+  color: var(--color-text);
+  font-weight: bold;
+}
+
+.profile-list-meta {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+}
+
+.profile-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+}
+
+@media (max-width: 850px) {
+  .profile-grid,
+  .profile-two-col {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Make layout work better on smaller screens */
 @media (max-width: 750px) {
   .navbar {
     flex-direction: column;
-    gap: 12px;
+    gap: var(--space-sm);
   }
 
   .two-column {
@@ -178,6 +346,6 @@ button:hover {
   }
 
   .page h1 {
-    font-size: 28px;
+    font-size: var(--font-size-h1-sm);
   }
 }

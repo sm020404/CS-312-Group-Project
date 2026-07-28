@@ -24,6 +24,10 @@ function Home() {
       />
 
       <div className="song-list">
+        {songs.length === 0 && (
+          <p className="empty-state">No songs in the library yet.</p>
+        )}
+
         {songs.map((song) => (
           <div className="song-card" key={song.song_id}>
             <img src={song.cover_url} alt={song.title} />
